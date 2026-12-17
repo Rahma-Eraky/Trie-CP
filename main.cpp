@@ -26,10 +26,21 @@ public:
 class Trie {
 private:
     TrieNode* root;
-    
+
     // Stores the total number of unique words in the Trie
     int wordCount;
-    
+
+    // --- START: MEMBER 1 (Lifecycle & Memory - Private Helper) ---
+    // Helper function to delete all nodes recursively
+    // Input: current node
+    // Output: none
+    // Purpose: Free all dynamically allocated Trie nodes
+    void deleteNodes(TrieNode* node) {
+        // TODO: Implement this function
+    }
+    // --- END: MEMBER 1 (Lifecycle & Memory - Private Helper) ---
+
+    // --- START: MEMBER 3 (Autocomplete - Private Helper) ---
     // Helper function to find all words from a node
     // Input: current node, current word formed so far, results vector
     // Output: none (modifies results vector by reference)
@@ -41,15 +52,9 @@ private:
     ) {
         // TODO: Implement this function
     }
-    
-    // Helper function to delete all nodes recursively
-    // Input: current node
-    // Output: none
-    // Purpose: Free all dynamically allocated Trie nodes
-    void deleteNodes(TrieNode* node) {
-        // TODO: Implement this function
-    }
-    
+    // --- END: MEMBER 3 (Autocomplete - Private Helper) ---
+
+    // --- START: MEMBER 4 (Counting - Private Helper) ---
     // Helper function to count words from a specific node
     // Input: current node
     // Output: number of complete words below this node
@@ -58,7 +63,9 @@ private:
         // TODO: Implement this function
         return 0;
     }
-    
+    // --- END: MEMBER 4 (Counting - Private Helper) ---
+
+    // --- START: MEMBER 5 (Removal - Private Helper) ---
     // Helper function to remove a word recursively
     // Input:
     // node       -> current node
@@ -78,8 +85,11 @@ private:
         // TODO: Implement this function
         return false;
     }
+    // --- END: MEMBER 5 (Removal - Private Helper) ---
 
 public:
+
+    // --- START: MEMBER 1 (Lifecycle & Memory) ---
     // Constructor
     // Input: none
     // Output: none
@@ -87,13 +97,23 @@ public:
     Trie() {
         // TODO: Implement this function
     }
-    
+
     // Destructor
     // Purpose: Free all dynamically allocated memory
     ~Trie() {
         // TODO: Implement this function
     }
-    
+
+    // Remove all words from the Trie
+    // Input: none
+    // Output: none
+    // Purpose: Completely clear the Trie
+    void clear() {
+        // TODO: Implement this function
+    }
+    // --- END: MEMBER 1 (Lifecycle & Memory) ---
+
+    // --- START: MEMBER 2 (Core Operations) ---
     // Insert a word into the Trie
     // Input: word to insert
     // Output: none
@@ -101,7 +121,7 @@ public:
     void insert(string word) {
         // TODO: Implement this function
     }
-    
+
     // Search for a word in the Trie
     // Input: word to search for
     // Output: boolean indicating if the word exists
@@ -110,7 +130,7 @@ public:
         // TODO: Implement this function
         return false; // placeholder
     }
-    
+
     // Check if any word starts with the given prefix
     // Input: prefix to check
     // Output: boolean indicating if any word has this prefix
@@ -120,95 +140,21 @@ public:
         // TODO: Implement this function
         return false; // placeholder
     }
-    
+    // --- END: MEMBER 2 (Core Operations) ---
+
+    // --- START: MEMBER 3 (Autocomplete) ---
     // Get all words that start with the given prefix
     // Input: prefix to complete
     // Output: vector of strings that start with the prefix
     // Purpose: Find all complete words that begin with the given prefix
     vector<string> autocomplete(string prefix) {
         vector<string> suggestions;
-        
+
         // TODO: Implement this function
-        
+
         return suggestions;
     }
-    
-    // Remove a word from the Trie
-    // Input: word to remove
-    // Output: none
-    // Purpose: Delete a complete word from the Trie
-    //
-    // Example:
-    // Insert: "apple", "app"
-    // Remove: "apple"
-    // "app" should still exist
-    void remove(string word) {
-        // TODO: Implement this function
-    }
-    
-    // Count the total number of words in the Trie
-    // Input: none
-    // Output: number of words
-    // Purpose: Return how many unique complete words exist in the Trie
-    int countWords() {
-        // TODO: Implement this function
-        return 0;
-    }
-    
-    // Count how many words start with a given prefix
-    // Input: prefix
-    // Output: number of words
-    // Purpose: Count all complete words that begin with the prefix
-    int countWordsWithPrefix(string prefix) {
-        // TODO: Implement this function
-        return 0;
-    }
-    
-    // Get all words stored in the Trie
-    // Input: none
-    // Output: vector containing all words
-    // Purpose: Return every complete word stored in the Trie
-    vector<string> getAllWords() {
-        vector<string> words;
-        
-        // TODO: Implement this function
-        
-        return words;
-    }
-    
-    // Find the longest prefix of a given word that exists in the Trie
-    // Input: word
-    // Output: longest valid prefix
-    //
-    // Example:
-    // Trie contains:
-    // "apple"
-    // "application"
-    //
-    // Input: "appreciate"
-    // Output: "app"
-    string longestPrefixOf(string word) {
-        // TODO: Implement this function
-        return "";
-    }
-    
-    // Check whether the Trie contains any words
-    // Input: none
-    // Output: true if empty, false otherwise
-    // Purpose: Check if the Trie has no stored words
-    bool isEmpty() {
-        // TODO: Implement this function
-        return true; // placeholder
-    }
-    
-    // Remove all words from the Trie
-    // Input: none
-    // Output: none
-    // Purpose: Completely clear the Trie
-    void clear() {
-        // TODO: Implement this function
-    }
-    
+
     // Get autocomplete suggestions with a maximum limit
     // Input:
     // prefix -> prefix to search for
@@ -224,11 +170,86 @@ public:
     // application
     vector<string> autocomplete(string prefix, int limit) {
         vector<string> suggestions;
-        
+
         // TODO: Implement this function
-        
+
         return suggestions;
     }
+    // --- END: MEMBER 3 (Autocomplete) ---
+
+    // --- START: MEMBER 4 (Counting) ---
+    // Count the total number of words in the Trie
+    // Input: none
+    // Output: number of words
+    // Purpose: Return how many unique complete words exist in the Trie
+    int countWords() {
+        // TODO: Implement this function
+        return 0;
+    }
+
+    // Count how many words start with a given prefix
+    // Input: prefix
+    // Output: number of words
+    // Purpose: Count all complete words that begin with the prefix
+    int countWordsWithPrefix(string prefix) {
+        // TODO: Implement this function
+        return 0;
+    }
+    // --- END: MEMBER 4 (Counting) ---
+
+    // --- START: MEMBER 5 (Removal) ---
+    // Remove a word from the Trie
+    // Input: word to remove
+    // Output: none
+    // Purpose: Delete a complete word from the Trie
+    //
+    // Example:
+    // Insert: "apple", "app"
+    // Remove: "apple"
+    // "app" should still exist
+    void remove(string word) {
+        // TODO: Implement this function
+    }
+    // --- END: MEMBER 5 (Removal) ---
+
+    // --- START: MEMBER 6 (Queries) ---
+    // Get all words stored in the Trie
+    // Input: none
+    // Output: vector containing all words
+    // Purpose: Return every complete word stored in the Trie
+    vector<string> getAllWords() {
+        vector<string> words;
+
+        // TODO: Implement this function
+
+        return words;
+    }
+
+    // Find the longest prefix of a given word that exists in the Trie
+    // Input: word
+    // Output: longest valid prefix
+    //
+    // Example:
+    // Trie contains:
+    // "apple"
+    // "application"
+    //
+    // Input: "appreciate"
+    // Output: "app"
+    string longestPrefixOf(string word) {
+        // TODO: Implement this function
+        return "";
+    }
+
+    // Check whether the Trie contains any words
+    // Input: none
+    // Output: true if empty, false otherwise
+    // Purpose: Check if the Trie has no stored words
+    bool isEmpty() {
+        // TODO: Implement this function
+        return true; // placeholder
+    }
+    // --- END: MEMBER 6 (Queries) ---
 };
 
 // Main function
