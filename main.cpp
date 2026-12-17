@@ -219,9 +219,7 @@ public:
     // Purpose: Return every complete word stored in the Trie
     vector<string> getAllWords() {
         vector<string> words;
-
-        // TODO: Implement this function
-
+        findAllWords(root, "", words);
         return words;
     }
 
@@ -237,8 +235,20 @@ public:
     // Input: "appreciate"
     // Output: "app"
     string longestPrefixOf(string word) {
-        // TODO: Implement this function
-        return "";
+        TrieNode* current = root;
+        string prefix;
+
+        for (char ch : word) {
+            int index = ch - 'a';
+
+            if (index < 0 || index >= 26 || current == nullptr || current->children[index] == nullptr)
+                break;
+
+            current = current->children[index];
+            prefix += ch;
+        }
+
+        return prefix;
     }
 
     // Check whether the Trie contains any words
@@ -246,8 +256,7 @@ public:
     // Output: true if empty, false otherwise
     // Purpose: Check if the Trie has no stored words
     bool isEmpty() {
-        // TODO: Implement this function
-        return true; // placeholder
+        return wordCount == 0;
     }
     // --- END: MEMBER 6 (Queries) ---
 };
