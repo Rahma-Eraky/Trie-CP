@@ -36,7 +36,17 @@ private:
     // Output: none
     // Purpose: Free all dynamically allocated Trie nodes
     void deleteNodes(TrieNode* node) {
-        // TODO: Implement this function
+        if (node == nullptr) {
+            return;
+        }
+
+        for (int i = 0; i < 26; i++) {
+            if (node->children[i] != nullptr) {
+                deleteNodes(node->children[i]);
+            }
+        }
+
+        delete node;
     }
     // --- END: MEMBER 1 (Lifecycle & Memory - Private Helper) ---
 
@@ -104,21 +114,18 @@ public:
     // Output: none
     // Purpose: Initialize the Trie with a root node
     Trie() {
-        // TODO: Implement this function
+        root = new TrieNode();
+        wordCount = 0;
     }
 
-    // Destructor
-    // Purpose: Free all dynamically allocated memory
     ~Trie() {
-        // TODO: Implement this function
+        deleteNodes(root);
     }
 
-    // Remove all words from the Trie
-    // Input: none
-    // Output: none
-    // Purpose: Completely clear the Trie
     void clear() {
-        // TODO: Implement this function
+        deleteNodes(root);
+        root = new TrieNode();
+        wordCount = 0;
     }
     // --- END: MEMBER 1 (Lifecycle & Memory) ---
 
