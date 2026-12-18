@@ -50,7 +50,16 @@ private:
         string currentWord,
         vector<string>& results
     ) {
-        // TODO: Implement this function
+        if (node == nullptr)
+            return;
+
+        if (node->isEndOfWord)
+            results.push_back(currentWord);
+
+        for (int i = 0; i < 26; i++) {
+            if (node->children[i] != nullptr)
+                findAllWords(node->children[i], currentWord + char('a' + i), results);
+        }
     }
     // --- END: MEMBER 3 (Autocomplete - Private Helper) ---
 
@@ -150,7 +159,19 @@ public:
     vector<string> autocomplete(string prefix) {
         vector<string> suggestions;
 
-        // TODO: Implement this function
+        // Walk down the Trie following the prefix
+        TrieNode* current = root;
+        for (char ch : prefix) {
+            int index = ch - 'a';
+
+            if (index < 0 || index >= 26 || current == nullptr || current->children[index] == nullptr)
+                return suggestions; // prefix not in Trie
+
+            current = current->children[index];
+        }
+
+        // Collect every word below the prefix node
+        findAllWords(current, prefix, suggestions);
 
         return suggestions;
     }
@@ -171,7 +192,13 @@ public:
     vector<string> autocomplete(string prefix, int limit) {
         vector<string> suggestions;
 
-        // TODO: Implement this function
+        if (limit <= 0)
+            return suggestions;
+
+        suggestions = autocomplete(prefix);
+
+        if ((int)suggestions.size() > limit)
+            suggestions.resize(limit);
 
         return suggestions;
     }
