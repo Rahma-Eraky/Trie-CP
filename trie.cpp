@@ -179,7 +179,7 @@ public:
         deleteNodes(root);
     }
 
-        void clear() {
+    void clear() {
         deleteNodes(root);
         root = new TrieNode();
         wordCount = 0;
@@ -193,7 +193,7 @@ public:
     // Output: none
     // Purpose: Add a word to the Trie by creating nodes for each character
   
-        void insert(string word) {
+    void insert(string word) {
         if (word.empty())
             return;
 
@@ -223,7 +223,7 @@ public:
         }
     }
 
-// Search for a word in the Trie
+    // Search for a word in the Trie
     bool search(string word) {
         if (!isLowercaseWord(word))
             return findOtherWord(word) != -1;
@@ -243,7 +243,7 @@ public:
         return current->isEndOfWord;
     }
 
-// Check if any word starts with the given prefix
+    // Check if any word starts with the given prefix
     bool startsWith(string prefix) {
         TrieNode* current = root;
 
@@ -360,7 +360,7 @@ public:
     // Insert: "apple", "app"
     // Remove: "apple"
     // "app" should still exist
-        void remove(string word) {
+    void remove(string word) {
         if (!isLowercaseWord(word)) {
             int pos = findOtherWord(word);
             if (pos != -1) {
