@@ -127,28 +127,70 @@ public:
     // Input: word to insert
     // Output: none
     // Purpose: Add a word to the Trie by creating nodes for each character
-    void insert(string word) {
-        // TODO: Implement this function
+  
+void insert(string word) {
+    TrieNode* current = root;
+
+    for (char ch : word) {
+        if (ch < 'a' || ch > 'z')
+            return;
+
+        int index = ch - 'a';
+
+        if (current->children[index] == nullptr) {
+            current->children[index] = new TrieNode();
+        }
+
+        current = current->children[index];
     }
 
-    // Search for a word in the Trie
-    // Input: word to search for
-    // Output: boolean indicating if the word exists
-    // Purpose: Check if the complete word exists in the Trie
-    bool search(string word) {
-        // TODO: Implement this function
-        return false; // placeholder
+    if (!current->isEndOfWord) {
+        current->isEndOfWord = true;
+        wordCount++;
+    }
+}
+
+// Search for a word in the Trie
+bool search(string word) {
+    TrieNode* current = root;
+
+    for (char ch : word) {
+        if (ch < 'a' || ch > 'z')
+            return false;
+
+        int index = ch - 'a';
+
+        if (current->children[index] == nullptr) {
+            return false;
+        }
+
+        current = current->children[index];
     }
 
-    // Check if any word starts with the given prefix
-    // Input: prefix to check
-    // Output: boolean indicating if any word has this prefix
-    // Purpose: Verify if the prefix exists in the Trie
-    //          (doesn't need to be a complete word)
-    bool startsWith(string prefix) {
-        // TODO: Implement this function
-        return false; // placeholder
+    return current->isEndOfWord;
+}
+
+// Check if any word starts with the given prefix
+bool startsWith(string prefix) {
+    TrieNode* current = root;
+
+    for (char ch : prefix) {
+        if (ch < 'a' || ch > 'z')
+            return false;
+
+        int index = ch - 'a';
+
+        if (current->children[index] == nullptr) {
+            return false;
+        }
+
+        current = current->children[index];
     }
+
+    return true;
+}
+
+        
     // --- END: MEMBER 2 (Core Operations) ---
 
     // --- START: MEMBER 3 (Autocomplete) ---
