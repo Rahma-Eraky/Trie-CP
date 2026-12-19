@@ -155,9 +155,6 @@ bool search(string word) {
     TrieNode* current = root;
 
     for (char ch : word) {
-        if (ch < 'a' || ch > 'z')
-            return false;
-
         int index = ch - 'a';
 
         if (current->children[index] == nullptr) {
@@ -175,7 +172,6 @@ bool startsWith(string prefix) {
     TrieNode* current = root;
 
     for (char ch : prefix) {
-        if (ch < 'a' || ch > 'z')
             return false;
 
         int index = ch - 'a';
