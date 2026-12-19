@@ -91,7 +91,40 @@ private:
         string word,
         int index
     ) {
-        // TODO: Implement this function
+        if (node == nullptr){
+            return false;
+        }
+        if(index == word.length()){
+            if(!node -> isEndOfWord){
+                return false;
+            }
+            node -> isEndOfWord = false;
+            for(int i = 0; i < 20; i++){
+                if(node -> children[i] != nullptr){
+                    return false;
+                }
+            }
+            return true;
+        }
+        int idx = word[index] - 'a';
+        if(idx < 0 || idx >= 20 || node->children[idx]==nullptr){
+            return false;
+        }
+        bool shouldDelete = removeHelper(
+            node->children[idx], word, index+1
+        );
+        if(shouldDelete){
+            delete node->children[idx];
+            node->children[idx] = nullptr;
+            if(!node->isEndOfWord){
+                for(int i = 0; i < 26; i++){
+                    if(node->children[i] != nullptr){
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
         return false;
     }
     // --- END: MEMBER 5 (Removal - Private Helper) ---
