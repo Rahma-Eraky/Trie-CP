@@ -99,7 +99,7 @@ private:
                 return false;
             }
             node -> isEndOfWord = false;
-            for(int i = 0; i < 20; i++){
+            for(int i = 0; i < 26; i++){
                 if(node -> children[i] != nullptr){
                     return false;
                 }
@@ -107,7 +107,7 @@ private:
             return true;
         }
         int idx = word[index] - 'a';
-        if(idx < 0 || idx >= 20 || node->children[idx]==nullptr){
+        if(idx < 0 || idx >= 26 || node->children[idx]==nullptr){
             return false;
         }
         bool shouldDelete = removeHelper(
@@ -268,7 +268,11 @@ public:
     // Remove: "apple"
     // "app" should still exist
     void remove(string word) {
-        // TODO: Implement this function
+        if (!search(word)){
+            return;
+        }
+        removeHelper(root,word, 0);
+        wordCount--;
     }
     // --- END: MEMBER 5 (Removal) ---
 
