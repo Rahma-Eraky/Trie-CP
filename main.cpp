@@ -29,7 +29,23 @@ private:
 
     // Stores the total number of unique words in the Trie
     int wordCount;
+vector<string> otherWords;
 
+bool isLowercaseWord(const string& word) {
+    for (char ch : word) {
+        if (ch < 'a' || ch > 'z')
+            return false;
+    }
+    return true;
+}
+
+int findOtherWord(const string& word) {
+    for (int i = 0; i < (int)otherWords.size(); i++) {
+        if (otherWords[i] == word)
+            return i;
+    }
+    return -1;
+}
     // --- START: MEMBER 1 (Lifecycle & Memory - Private Helper) ---
     // Helper function to delete all nodes recursively
     // Input: current node
@@ -112,7 +128,7 @@ private:
         if (node == nullptr){
             return false;
         }
-        if(index == word.length()){
+        if(index == (int)word.length()){
             if(!node -> isEndOfWord){
                 return false;
             }
@@ -164,10 +180,11 @@ public:
     }
 
     void clear() {
-        deleteNodes(root);
-        root = new TrieNode();
-        wordCount = 0;
-    }
+    deleteNodes(root);
+    root = new TrieNode();
+    wordCount = 0;
+    otherWords.clear();
+}
     // --- END: MEMBER 1 (Lifecycle & Memory) ---
 
     // --- START: MEMBER 2 (Core Operations) ---
@@ -177,12 +194,17 @@ public:
     // Purpose: Add a word to the Trie by creating nodes for each character
   
 void insert(string word) {
+    if (!isLowercaseWord(word)) {
+        if (findOtherWord(word) == -1) {
+            otherWords.push_back(word);
+            wordCount++;
+        }
+        return;
+    }
+
     TrieNode* current = root;
 
     for (char ch : word) {
-        if (ch < 'a' || ch > 'z')
-            return;
-
         int index = ch - 'a';
 
         if (current->children[index] == nullptr) {
@@ -200,12 +222,12 @@ void insert(string word) {
 
 // Search for a word in the Trie
 bool search(string word) {
+    if (!isLowercaseWord(word))
+        return findOtherWord(word) != -1;
+
     TrieNode* current = root;
 
     for (char ch : word) {
-        if (ch < 'a' || ch > 'z')
-            return false;
-
         int index = ch - 'a';
 
         if (current->children[index] == nullptr) {
@@ -336,12 +358,20 @@ bool startsWith(string prefix) {
     // Remove: "apple"
     // "app" should still exist
     void remove(string word) {
-        if (!search(word)){
-            return;
+    if (!isLowercaseWord(word)) {
+        int pos = findOtherWord(word);
+        if (pos != -1) {
+            otherWords.erase(otherWords.begin() + pos);
+            wordCount--;
         }
-        removeHelper(root,word, 0);
-        wordCount--;
+        return;
     }
+    if (!search(word)) {
+        return;
+    }
+    removeHelper(root, word, 0);
+    wordCount--;
+}
     // --- END: MEMBER 5 (Removal) ---
 
     // --- START: MEMBER 6 (Queries) ---
