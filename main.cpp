@@ -8,14 +8,14 @@ class TrieNode {
 public:
     // Each node has up to 26 children (for each letter)
     TrieNode* children[26];
-    
+
     // Marks if this node completes a word
     bool isEndOfWord;
-    
+
     // Constructor
     TrieNode() {
         isEndOfWord = false;
-        
+
         for (int i = 0; i < 26; i++) {
             children[i] = nullptr;
         }
@@ -60,8 +60,16 @@ private:
     // Output: number of complete words below this node
     // Purpose: Count all words starting from this node
     int countWordsFromNode(TrieNode* node) {
-        // TODO: Implement this function
-        return 0;
+        int counter = 0;
+        if(node->isEndOfWord){
+            counter = 1;
+        }
+        for(int i = 0; i<26; i++){
+            if(node->children[i]){
+                counter += countWordsFromNode(node->children[i]);
+            }
+        }
+        return counter;
     }
     // --- END: MEMBER 4 (Counting - Private Helper) ---
 
@@ -183,8 +191,7 @@ public:
     // Output: number of words
     // Purpose: Return how many unique complete words exist in the Trie
     int countWords() {
-        // TODO: Implement this function
-        return 0;
+        return wordCount;
     }
 
     // Count how many words start with a given prefix
@@ -259,16 +266,16 @@ public:
 int main() {
     cout << "=== TRIE DATA STRUCTURE IMPLEMENTATION ===" << endl;
     cout << "Testing all Trie functionalities..." << endl;
-    
+
     Trie trie;
-    
+
     // ============================================================
     // TEST 1: BASIC INSERTION AND SEARCH
     // ============================================================
-    
+
     cout << "\n1. Testing basic insertion and search:" << endl;
     cout << "======================================" << endl;
-    
+
     vector<string> words = {
         "apple",
         "banana",
@@ -276,21 +283,21 @@ int main() {
         "grape",
         "kiwi"
     };
-    
+
     for (const string& word : words) {
         trie.insert(word);
         cout << "Inserted: " << word << endl;
     }
-    
+
     // Test search for existing words
     for (const string& word : words) {
         bool found = trie.search(word);
-        
+
         cout << "Search '" << word << "': "
              << (found ? "FOUND" : "NOT FOUND")
              << endl;
     }
-    
+
     // Test search for non-existing words
     vector<string> nonExisting = {
         "app",
@@ -299,23 +306,23 @@ int main() {
         "graph",
         "kiwis"
     };
-    
+
     for (const string& word : nonExisting) {
         bool found = trie.search(word);
-        
+
         cout << "Search '" << word << "': "
              << (found ? "FOUND" : "NOT FOUND")
              << " (expected: NOT FOUND)"
              << endl;
     }
-    
+
     // ============================================================
     // TEST 2: PREFIX CHECKING
     // ============================================================
-    
+
     cout << "\n2. Testing prefix checking:" << endl;
     cout << "==========================" << endl;
-    
+
     vector<string> prefixes = {
         "app",
         "ban",
@@ -323,15 +330,15 @@ int main() {
         "grap",
         "k"
     };
-    
+
     for (const string& prefix : prefixes) {
         bool hasPrefix = trie.startsWith(prefix);
-        
+
         cout << "Prefix '" << prefix << "': "
              << (hasPrefix ? "EXISTS" : "DOESN'T EXIST")
              << endl;
     }
-    
+
     vector<string> nonPrefixes = {
         "x",
         "yield",
@@ -339,23 +346,23 @@ int main() {
         "micro",
         "nano"
     };
-    
+
     for (const string& prefix : nonPrefixes) {
         bool hasPrefix = trie.startsWith(prefix);
-        
+
         cout << "Prefix '" << prefix << "': "
              << (hasPrefix ? "EXISTS" : "DOESN'T EXIST")
              << " (expected: DOESN'T EXIST)"
              << endl;
     }
-    
+
     // ============================================================
     // TEST 3: AUTOCOMPLETE
     // ============================================================
-    
+
     cout << "\n3. Testing autocomplete functionality:" << endl;
     cout << "======================================" << endl;
-    
+
     vector<string> testPrefixes = {
         "a",
         "b",
@@ -368,12 +375,12 @@ int main() {
         "gr",
         "ki"
     };
-    
+
     for (const string& prefix : testPrefixes) {
         vector<string> suggestions = trie.autocomplete(prefix);
-        
+
         cout << "Autocomplete for '" << prefix << "': ";
-        
+
         if (suggestions.empty()) {
             cout << "No suggestions found";
         }
@@ -381,40 +388,40 @@ int main() {
             for (size_t i = 0; i < suggestions.size(); i++) {
                 if (i > 0)
                     cout << ", ";
-                
+
                 cout << suggestions[i];
             }
         }
-        
+
         cout << endl;
     }
-    
+
     // ============================================================
     // TEST 4: EDGE CASES
     // ============================================================
-    
+
     cout << "\n4. Testing edge cases:" << endl;
     cout << "======================" << endl;
-    
+
     // Empty string tests
     bool emptySearch = trie.search("");
-    
+
     cout << "Search empty string: "
          << (emptySearch ? "FOUND" : "NOT FOUND")
          << " (expected: NOT FOUND)"
          << endl;
-    
+
     bool emptyPrefix = trie.startsWith("");
-    
+
     cout << "Starts with empty prefix: "
          << (emptyPrefix ? "EXISTS" : "DOESN'T EXIST")
          << " (expected: EXISTS)"
          << endl;
-    
+
     vector<string> emptySuggestions = trie.autocomplete("");
-    
+
     cout << "Autocomplete for empty string: ";
-    
+
     if (emptySuggestions.empty()) {
         cout << "No suggestions found";
     }
@@ -422,20 +429,20 @@ int main() {
         for (size_t i = 0; i < emptySuggestions.size(); i++) {
             if (i > 0)
                 cout << ", ";
-            
+
             cout << emptySuggestions[i];
         }
     }
-    
+
     cout << " (expected: all words)" << endl;
-    
+
     // ============================================================
     // TEST 5: ADDITIONAL WORDS
     // ============================================================
-    
+
     cout << "\n5. Testing with additional words:" << endl;
     cout << "================================" << endl;
-    
+
     vector<string> additionalWords = {
         "application",
         "appetizer",
@@ -444,24 +451,24 @@ int main() {
         "oracle",
         "grapefruit"
     };
-    
+
     for (const string& word : additionalWords) {
         trie.insert(word);
-        
+
         cout << "Inserted: "
              << word
              << endl;
     }
-    
+
     // Test search for new words
     for (const string& word : additionalWords) {
         bool found = trie.search(word);
-        
+
         cout << "Search '" << word << "': "
              << (found ? "FOUND" : "NOT FOUND")
              << endl;
     }
-    
+
     // Test autocomplete with new words
     vector<string> newPrefixes = {
         "app",
@@ -469,14 +476,14 @@ int main() {
         "ora",
         "gra"
     };
-    
+
     for (const string& prefix : newPrefixes) {
         vector<string> suggestions = trie.autocomplete(prefix);
-        
+
         cout << "Autocomplete for '"
              << prefix
              << "': ";
-        
+
         if (suggestions.empty()) {
             cout << "No suggestions found";
         }
@@ -484,84 +491,84 @@ int main() {
             for (size_t i = 0; i < suggestions.size(); i++) {
                 if (i > 0)
                     cout << ", ";
-                
+
                 cout << suggestions[i];
             }
         }
-        
+
         cout << endl;
     }
-    
+
     // ============================================================
     // TEST 6: CASE SENSITIVITY
     // ============================================================
-    
+
     cout << "\n6. Testing case sensitivity:" << endl;
     cout << "============================" << endl;
-    
+
     trie.insert("Hello");
     trie.insert("WORLD");
-    
+
     vector<string> caseWords = {
         "hello",
         "Hello",
         "WORLD",
         "world"
     };
-    
+
     for (const string& word : caseWords) {
         bool found = trie.search(word);
-        
+
         cout << "Search '" << word << "': "
              << (found ? "FOUND" : "NOT FOUND")
              << endl;
     }
-    
+
     // ============================================================
     // TEST 7: COUNT WORDS
     // ============================================================
-    
+
     cout << "\n7. Testing word counting:" << endl;
     cout << "=========================" << endl;
-    
+
     cout << "Total words: "
          << trie.countWords()
          << endl;
-    
+
     cout << "Words starting with 'app': "
          << trie.countWordsWithPrefix("app")
          << endl;
-    
+
     cout << "Words starting with 'ban': "
          << trie.countWordsWithPrefix("ban")
          << endl;
-    
+
     cout << "Words starting with 'xyz': "
          << trie.countWordsWithPrefix("xyz")
          << endl;
-    
+
     // ============================================================
     // TEST 8: GET ALL WORDS
     // ============================================================
-    
+
     cout << "\n8. Testing getAllWords:" << endl;
     cout << "======================" << endl;
-    
+
     vector<string> allWords = trie.getAllWords();
-    
+
     cout << "All words in Trie:" << endl;
-    
+
     for (const string& word : allWords) {
         cout << "- " << word << endl;
     }
-    
+
     // ============================================================
     // TEST 9: LONGEST PREFIX
     // ============================================================
-    
+
     cout << "\n9. Testing longestPrefixOf:" << endl;
     cout << "==========================" << endl;
-    
+
     vector<string> testWords = {
         "application",
         "appreciate",
@@ -570,7 +577,7 @@ int main() {
         "grapefruit",
         "unknown"
     };
-    
+
     for (const string& word : testWords) {
         cout << "Longest prefix of '"
              << word
@@ -578,87 +585,87 @@ int main() {
              << trie.longestPrefixOf(word)
              << endl;
     }
-    
+
     // ============================================================
     // TEST 10: REMOVE WORDS
     // ============================================================
-    
+
     cout << "\n10. Testing remove:" << endl;
     cout << "==================" << endl;
-    
+
     cout << "Before removing 'apple': "
          << (trie.search("apple") ? "FOUND" : "NOT FOUND")
          << endl;
-    
+
     trie.remove("apple");
-    
+
     cout << "After removing 'apple': "
          << (trie.search("apple") ? "FOUND" : "NOT FOUND")
          << endl;
-    
+
     // Make sure other words still exist
     cout << "Checking 'application': "
          << (trie.search("application") ? "FOUND" : "NOT FOUND")
          << endl;
-    
+
     cout << "Checking 'appetizer': "
          << (trie.search("appetizer") ? "FOUND" : "NOT FOUND")
          << endl;
-    
+
     // ============================================================
     // TEST 11: AUTOCOMPLETE WITH LIMIT
     // ============================================================
-    
+
     cout << "\n11. Testing autocomplete with limit:" << endl;
     cout << "======================================" << endl;
-    
+
     vector<string> limitedSuggestions =
         trie.autocomplete("app", 2);
-    
+
     cout << "Maximum 2 suggestions for 'app': ";
-    
+
     for (size_t i = 0; i < limitedSuggestions.size(); i++) {
         if (i > 0)
             cout << ", ";
-        
+
         cout << limitedSuggestions[i];
     }
-    
+
     cout << endl;
-    
+
     // ============================================================
     // TEST 12: EMPTY CHECK
     // ============================================================
-    
+
     cout << "\n12. Testing isEmpty:" << endl;
     cout << "===================" << endl;
-    
+
     cout << "Is Trie empty? "
          << (trie.isEmpty() ? "YES" : "NO")
          << endl;
-    
+
     // ============================================================
     // TEST 13: CLEAR
     // ============================================================
-    
+
     cout << "\n13. Testing clear:" << endl;
     cout << "=================" << endl;
-    
+
     cout << "Words before clear: "
          << trie.countWords()
          << endl;
-    
+
     trie.clear();
-    
+
     cout << "Words after clear: "
          << trie.countWords()
          << endl;
-    
+
     cout << "Is Trie empty after clear? "
          << (trie.isEmpty() ? "YES" : "NO")
          << endl;
-    
+
     cout << "\n=== ALL TESTS COMPLETED ===" << endl;
-    
+
     return 0;
 }
