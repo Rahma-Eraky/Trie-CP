@@ -310,6 +310,9 @@ bool startsWith(string prefix) {
     int countWordsWithPrefix(string prefix) {
         TrieNode* temp = root;
         for(char ch:prefix){
+            if(ch < 'a' || ch > 'z'){
+                return 0;
+            }
             int i = ch-'a';
             if(temp->children[i]){
                 temp = temp->children[i];
