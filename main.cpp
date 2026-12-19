@@ -199,8 +199,17 @@ public:
     // Output: number of words
     // Purpose: Count all complete words that begin with the prefix
     int countWordsWithPrefix(string prefix) {
-        // TODO: Implement this function
-        return 0;
+        TrieNode* temp = root;
+        for(char ch:prefix){
+            int i = ch-'a';
+            if(temp->children[i]){
+                temp = temp->children[i];
+            }else{
+                return 0;
+            }
+        }
+        int counter = countWordsFromNode(temp);
+        return counter;
     }
     // --- END: MEMBER 4 (Counting) ---
 
